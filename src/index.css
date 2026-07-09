@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color tokens */
+  --color-base: #14110f;
+  --color-surface: #1e1a17;
+  --color-surface-raised: #262019;
+  --color-accent: #ff5a36;
+  --color-accent-hover: #ff7654;
+  --color-gold: #ffb238;
+  --color-veg: #4caf6d;
+  --color-nonveg: #e14a4a;
+  --color-text: #f5f0ea;
+  --color-text-muted: #a89f95;
+  --color-border: #33291f;
+
+  /* Fonts */
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(30, 26, 23, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(245, 240, 234, 0.08);
+}
+
+/* Ticket/receipt signature element - perforated edge */
+.ticket-edge {
+  position: relative;
+}
+
+.ticket-edge::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background-image: radial-gradient(circle 6px at 6px 8px, var(--color-base) 6px, transparent 7px);
+  background-size: 24px 16px;
+  background-repeat: repeat-x;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+/* Entrance animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+/* Stagger helper delays */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+/* Smooth press feedback on interactive elements */
+button, a {
+  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+button:active {
+  transform: scale(0.97);
+}
+/* Animated background blobs - GPU-accelerated, no JS loop */
+@keyframes blobFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+@keyframes blobFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-30px, 40px) scale(1.05); }
+  66% { transform: translate(30px, -20px) scale(0.9); }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.25;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.blob-1 {
+  animation: blobFloat1 18s ease-in-out infinite;
+}
+
+.blob-2 {
+  animation: blobFloat2 22s ease-in-out infinite;
+}
